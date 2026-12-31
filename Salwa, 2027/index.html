@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salwa, 2027</title>
+<meta name="claude:search" content="A New Year gift website for Salwa. It counts down to midnight on 1 January 2027, then opens a letter, a photo strip, twelve monthly date ideas to tap open, and a place to launch a wish as a firework. Deep wine-red night sky with blush pink, two tied lanterns over a city, and fireworks wherever you tap.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap">
+<style>
+:root{--night:#3a0a1f;--deep:#26050f;--blush:#ffd0da;--cream:#fff2ea;--hot:#ff5470;--ink:#3a0a1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:dark;background:var(--night);color:var(--cream);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,6vw,48px)}
+p{margin:0}
+.band{padding:clamp(56px,9vw,104px) max(5vw,20px)}
+.in{max-width:1040px;margin:auto}
+button{font:700 16px "DM Sans",system-ui,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--hot);color:#26050f;cursor:pointer}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+[hidden]{display:none!important}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.early .later{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+.hero{position:relative;height:100svh;min-height:600px;max-height:980px;overflow:hidden;background:linear-gradient(#26050f,#6b1435 78%,#a32a4a);cursor:pointer;text-align:center}
+.hero svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.words{position:relative;padding:clamp(56px,11vh,110px) 20px 0;z-index:2}
+.words h1{font-size:clamp(42px,9vw,76px)}
+.words p{color:var(--blush);margin-top:14px}
+#clock{display:flex;justify-content:center;gap:clamp(18px,5vw,44px);margin-top:26px}
+#clock div{font-size:14px;color:var(--blush)}
+#clock b{display:block;font:600 clamp(46px,11vw,84px)/1 "Playfair Display",Georgia,serif;color:var(--cream);font-variant-numeric:lining-nums tabular-nums}
+.lamps{transform-origin:400px 520px;animation:sway 7s ease-in-out infinite alternate}
+@media(min-aspect-ratio:1/1){.hang{transform:translate(200px,370px) scale(.5)}}
+@keyframes sway{from{transform:translateY(8px) rotate(-1.6deg)}to{transform:translateY(-12px) rotate(1.6deg)}}
+#song{position:fixed;right:16px;bottom:16px;z-index:6;background:var(--cream);box-shadow:0 4px 18px #26050f88}
+</style>
+<header class="hero" id="sky">
+<svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a86"/><stop offset="1" stop-color="#ffe2b0"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffb8a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffb8a0" stop-opacity="0"/></radialGradient>
+</defs>
+<g fill="#ffd0da" id="dots"></g>
+<g fill="#7d1b3d"><path d="M0 900V742h60v-40h54v58h48v-96h40v-30h8v30h36v78h62v-44h58v70h50V640l22-26 22 26v118h64v-62h70v44h46v-88h52v106h48v-54h60v196z"/></g>
+<g class="hang"><g class="lamps">
+<circle cx="318" cy="560" r="150" fill="url(#halo)"/><circle cx="492" cy="500" r="150" fill="url(#halo)"/>
+<path d="M318 640c10 70 60 86 88 50s70-46 86-110" fill="none" stroke="#ffd0da" stroke-width="3"/>
+<path d="M406 690c-26-26-42 4 0 26 42-22 26-52 0-26z" fill="#ff5470"/>
+<g id="lamp"><path d="M268 520q50-34 100 0l-10 96q-40 20-80 0z" fill="url(#lit)"/><path d="M336 505q20 5 32 15l-10 96q-12 6-26 8z" fill="#e0526a" opacity=".45"/><path d="M278 616q40 20 80 0l-2 14q-38 17-76 0z" fill="#7d1b3d"/><path d="M300 508l4 116M318 503v124" stroke="#fff2ea" stroke-opacity=".5" stroke-width="2"/></g>
+<use href="#lamp" x="174" y="-60"/>
+</g></g>
+<path fill="#26050f" d="M0 900V812h46v-36h64v52h38v-70h72v48h50v-26h40v62h60v-44h34v-34h54v64h58v-88h12v-24h6v24h38v72h56v-40h72v58h42v-34h58v104z"/>
+<g fill="#ffcf8a" id="win"></g>
+</svg>
+<div class="words">
+<p style="margin:0">Buat Salwa</p>
+<h1 id="title">Happy new year, Salwa</h1>
+<div id="clock" hidden role="timer"><div><b id="hh">00</b>jam</div><div><b id="mm">00</b>menit</div><div><b id="ss">00</b>detik</div></div>
+<p id="sub">Tap langitnya, terus scroll pelan-pelan.</p>
+</div>
+</header>
+
+<main class="later">
+<style>
+.letter{background:var(--blush);color:var(--ink)}
+.letter .in{max-width:680px}
+.letter p{margin-top:20px;font-size:18px}
+.sign{font:italic 500 26px "Playfair Display",Georgia,serif}
+</style>
+<section class="band letter"><div class="in">
+<h2>Sebelum kita mulai tahun yang baru</h2>
+<p>Salwa, kalau 2026 bisa aku lipat jadi satu halaman, nama kamu pasti ada di bagian yang paling sering aku baca ulang.</p>
+<p>Makasih udah nemenin. Buat hari-hari yang seru, dan juga hari-hari biasa yang jadi lebih enak karena ada kamu. Thank you for staying, for listening, and for being you.</p>
+<p>Aku nggak tau 2027 bakal kayak gimana. Mungkin ada yang gampang, mungkin ada yang bikin capek. Semoga kita masih saling nemenin di semua bagiannya.</p>
+<p>So here’s to us. Pelan-pelan aja, yang penting bareng.</p>
+<p class="sign">See you on the next page</p>
+</div></section>
+
+<style>
+.pics{background:var(--cream);color:var(--ink)}
+.row{display:flex;gap:18px;margin-top:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+.row img{flex:0 0 min(74vw,330px);width:min(74vw,330px);aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;border-radius:6px;background:var(--blush)}
+.nav{display:flex;gap:10px;margin-top:14px}
+.nav button{background:var(--ink);color:var(--cream)}
+</style>
+<section class="band pics"><div class="in">
+<h2>Salwa, dalam beberapa frame</h2>
+<div class="row" id="row" tabindex="0" aria-label="Foto-foto">
+<img src="photos/salwa-1.jpg" alt="Foto Salwa, pertama"><img src="photos/salwa-2.jpg" alt="Foto Salwa, kedua"><img src="photos/salwa-4.jpg" alt="Foto Salwa, ketiga">
+</div>
+<div class="nav"><button id="prev">Sebelumnya</button><button id="next">Berikutnya</button></div>
+</div></section>
+
+<style>
+.year p.lead{margin-top:14px;color:var(--blush)}
+#months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:32px}
+@media(min-width:900px){#months{grid-template-columns:repeat(4,1fr)}}
+#months button{min-height:164px;padding:18px;border-radius:14px;background:#6b1435;color:var(--cream);text-align:left;display:flex;flex-direction:column;justify-content:space-between;font-weight:500;line-height:1.4;transition:background .3s}
+#months b{font:600 24px "Playfair Display",Georgia,serif}
+#months [aria-expanded=true]{background:var(--blush);color:var(--ink)}
+@media(max-width:380px){#months{grid-template-columns:1fr 1fr}#months button{padding:14px}}
+</style>
+<section class="band year"><div class="in">
+<h2>12 ajakan buat 2027</h2>
+<p class="lead">Satu buat tiap bulan. Tap bulannya, or save it for later.</p>
+<div id="months"></div>
+</div></section>
+
+<style>
+.wish{background:var(--hot);color:#26050f}
+.wish form{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.wish label{flex-basis:100%;font-weight:500}
+.wish input{flex:1 1 240px;min-height:52px;font:16px "DM Sans",system-ui,sans-serif;padding:0 18px;border:2px solid #26050f;border-radius:99px;background:var(--cream);color:var(--ink)}
+.wish button{background:#26050f;color:var(--cream);min-height:52px}
+#out{margin-top:26px;font:italic 500 clamp(24px,4.5vw,34px)/1.3 "Playfair Display",Georgia,serif;overflow-wrap:anywhere}
+.end{text-align:center;padding-bottom:140px}
+.end p{margin:18px auto 30px;max-width:34em;color:var(--blush)}
+</style>
+<section class="band wish"><div class="in">
+<h2>Make a wish, terus terbangin</h2>
+<form id="form"><label for="wish">Satu harapan kamu buat 2027</label><input id="wish" maxlength="120" autocomplete="off" required><button>Terbangin</button></form>
+<p id="out" aria-live="polite"></p>
+<p>Harapan kamu cuma ada di layar ini. Kalau mau, ceritain ke aku langsung.</p>
+</div></section>
+
+<section class="band end"><div class="in">
+<h2>See you in every month of 2027</h2>
+<p>Satu lagi sebelum kamu tutup halaman ini.</p>
+<button id="finale">Nyalain semua kembang api</button>
+<p id="last" hidden style="font:italic 500 30px/1.3 'Playfair Display',Georgia,serif;color:var(--cream)">Thank you for 2026, Salwa. Happy new year.</p>
+</div></section>
+</main>
+
+<button id="song" class="later">Putar lagu</button>
+<audio id="audio" src="music/our-song.mp3" loop preload="none"></audio>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+$('dots').innerHTML=Array.from({length:70},()=>`<circle cx="${r()*800|0}" cy="${r()*560|0}" r="${(.7+r()*1.6).toFixed(1)}" opacity="${(.3+r()*.6).toFixed(2)}"/>`).join('');
+$('win').innerHTML=Array.from({length:60},()=>`<rect x="${10+(r()*96|0)*8}" y="${838+(r()*5|0)*12}" width="4" height="6" opacity="${(.4+r()*.6).toFixed(2)}"/>`).join('');
+
+const M=[['Januari','Foto berdua pertama di 2027. Pose bebas, blur juga nggak apa-apa.'],['Februari','Satu surat tulisan tangan. Dari aku, buat kamu.'],['Maret','Cari tempat makan yang belum pernah kita coba.'],['April','Movie night. Kamu yang pilih filmnya, aku nggak protes.'],['Mei','Jalan sore tanpa tujuan, HP di kantong.'],['Juni','Half-year check-in: cerita apa aja yang udah kita lewatin.'],['Juli','Masak bareng. Kalau gagal, kita jajan.'],['Agustus','Tukeran playlist, lima lagu masing-masing.'],['September','Satu hari full, itinerary-nya kamu yang nentuin.'],['Oktober','Hujan-hujan, minuman anget, ngobrol lama.'],['November','Cetak foto favorit kita tahun ini.'],['Desember','Buka halaman ini lagi, terus hitung yang udah kejadian.']];
+$('months').innerHTML=M.map((m,i)=>`<button aria-expanded="false" data-i="${i}"><b>${m[0]}</b><span>Tap buat buka</span></button>`).join('');
+$('months').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.lastChild.textContent=o?M[b.dataset.i][1]:'Tap buat buka';if(o){const q=b.getBoundingClientRect();burst(q.left+q.width/2,q.top+20,26)}};
+
+const c=$('fx'),g=c.getContext('2d'),C=['#ffd0da','#ff5470','#ffcf8a','#fff2ea','#ff9a7a'];let P=[],on=false,W,H;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+function burst(x,y,n=70){if(calm||P.length>900)return;const k=C[R()*C.length|0],k2=C[R()*C.length|0],s=2+R()*2.6;for(let i=0;i<n;i++){const a=i/n*6.283,v=s*(.55+R()*.6);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.009+R()*.009,k:i%3?k:k2})}if(!on){on=true;requestAnimationFrame(tick)}}
+function tick(){g.clearRect(0,0,W,H);g.lineCap='round';g.lineWidth=2.2;P=P.filter(p=>(p.l-=p.d)>0);for(const p of P){p.vx*=.982;p.vy=p.vy*.982+.028;p.x+=p.vx;p.y+=p.vy;g.globalAlpha=p.l;g.strokeStyle=p.k;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*4,p.y-p.vy*4);g.stroke()}g.globalAlpha=1;if(P.length)requestAnimationFrame(tick);else on=false}
+const show=n=>{for(let i=0;i<n;i++)setTimeout(()=>burst(W*(.1+R()*.8),H*(.1+R()*.45),80),i*220)};
+$('sky').onclick=e=>burst(e.clientX,e.clientY,90);
+setInterval(()=>{if(!document.hidden&&scrollY<innerHeight*.6)burst(W*(.08+R()*.84),H*(.08+R()*.4),60)},1900);
+
+const T=Date.parse('2027-01-01T00:00:00+07:00'),z=n=>String(n).padStart(2,'0');let timer;
+const early=()=>Date.now()<T&&location.hash!=='#intip';
+function open(first){clearInterval(timer);document.body.classList.remove('early');$('clock').hidden=true;$('title').textContent='Happy new year, Salwa';$('sub').textContent='Tap langitnya, terus scroll pelan-pelan.';if(first)show(14)}
+function count(){if(!early())return open(true);const s=Math.ceil((T-Date.now())/1000);$('hh').textContent=z(s/3600|0);$('mm').textContent=z((s/60|0)%60);$('ss').textContent=z(s%60)}
+if(early()){document.body.classList.add('early');$('clock').hidden=false;$('title').textContent='Sebentar lagi, Salwa';$('sub').textContent='Ada sesuatu yang kebuka jam 00.00. Sambil nunggu, tap langitnya.';count();timer=setInterval(count,250)}else show(5);
+addEventListener('hashchange',()=>{if(!early())open(true)});
+
+const row=$('row'),go=d=>row.scrollBy({left:d*(row.firstElementChild.offsetWidth+18),behavior:calm?'auto':'smooth'});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+row.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}};
+
+const w=$('wish');try{w.value=localStorage.wishDraft||''}catch(e){}
+w.oninput=()=>{try{localStorage.wishDraft=w.value}catch(e){}};
+$('form').onsubmit=e=>{e.preventDefault();if(!w.value.trim())return;$('out').textContent='“'+w.value.trim()+'” Semoga kejadian, ya.';w.value='';w.oninput();show(6)};
+$('finale').onclick=()=>{$('last').hidden=false;show(26)};
+
+const a=$('audio'),b=$('song');
+b.onclick=()=>{if(a.paused)a.play().then(()=>b.textContent='Pause lagu').catch(()=>b.textContent='Lagu nggak bisa diputar');else{a.pause();b.textContent='Putar lagu'}};
+}
+</script>
+</body>
+</html>
